@@ -1,0 +1,28 @@
+name: Publish Gallant information
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: gallant-public-pages
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Stage static files only
+        run: |
+          mkdir public
+          cp -R index.html support site.css assets CNAME .nojekyll public/
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
