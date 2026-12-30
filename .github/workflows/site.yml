@@ -7,10 +7,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: gallant-public-pages
+concurrency: gallant-public-pages-macos
 jobs:
   publish:
-    runs-on: ubuntu-24.04-arm
+    runs-on: macos-15
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 10
     environment: github-pages
